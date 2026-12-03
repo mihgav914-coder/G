@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="uk"><head><meta charset="utf-8"><title>RBMK Simulator (веб)</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+html,body{margin:0;height:100%;background:#111;color:#ddd;font:14px system-ui,sans-serif}
+#bar{height:30px;line-height:30px;padding:0 10px;background:#1b1b1b;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#bar a{color:#7ab7ff}#msg{padding:16px}
+#d{position:absolute;top:30px;left:0;right:0;bottom:0;overflow:auto}
+</style>
+<script src="https://cjrtnc.leaningtech.com/5.0/loader.js"></script></head>
+<body><div id="bar">RBMK Simulator by hartrusion · GPL-3.0 ·
+<a href="https://github.com/hartrusion/RbmkSimulator">вихідний код</a> · Built with <a href="https://cheerpj.com">CheerpJ</a></div>
+<div id="d"><div id="msg">Завантаження Java-рушія (кілька МБ), зачекайте…</div></div>
+<script type="module">
+try{
+  await cheerpjInit({version:17});
+  const d=document.getElementById('d');
+  cheerpjCreateDisplay(Math.max(1100,innerWidth),Math.max(750,innerHeight-30),d);
+  document.getElementById('msg').remove();
+  await cheerpjRunJar("/app/RbmkSimulator.jar");
+}catch(e){document.getElementById('d').textContent='Помилка запуску: '+e}
+</script></body></html>
